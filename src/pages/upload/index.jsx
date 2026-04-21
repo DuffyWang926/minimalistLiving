@@ -39,7 +39,7 @@ export default class Index extends Component {
 
   constructor(props){
     super(props)
-    let radioList = Array.isArray(communityList) && communityList.map( (v,i) =>{
+    let usedGroupList = Array.isArray(communityList) && communityList.map( (v,i) =>{
       let groupList = v.groupList
       let groupId = '0'
       if(groupList && groupList.length > 0){
@@ -49,13 +49,39 @@ export default class Index extends Component {
         groupId = groupObj.id
 
       }
-      v.value = groupId
-
-      v.text = v.name + groupId
-      v.checked = false
-      return v
+      let res = {
+        value: groupId,
+        text : v.name + groupId,
+        checked: false
+      }
+      
+      return res
 
     })
+    let friendGroupList = Array.isArray(communityList) && communityList.map( (v,i) =>{
+      let groupList = v.groupList
+      let groupId = '0'
+      if(groupList && groupList.length > 1){
+        let friendList = groupList[1]
+        let len = friendList.length
+        if(len > 0){
+          let groupObj = friendList[len-1]
+          groupId = groupObj.id
+          let res = {
+            value: groupId,
+            text : v.name + groupId,
+            checked: false
+          }
+          
+          return res
+        }
+
+      }
+      
+
+    })
+    let radioList = usedGroupList.concat(friendGroupList)
+    
 
     let degreeData = [
       {
@@ -584,7 +610,7 @@ export default class Index extends Component {
       region,
      } = this.state
     const { isPublished } = this.props
-    
+    console.log('ra', radioList)
 
     const radioNode = Array.isArray(radioList) && radioList.map( (v,i) =>{
       let res = (

@@ -88,10 +88,9 @@ export default class Index extends Component {
       userProducts,
      } = this.props
      
-    // this.props.getProducts({userId, page:userPage, pageSize:userPageSize, isRefresh:true,isAll:true})
+    this.props.getProducts({userId, page:userPage, pageSize:userPageSize, isRefresh:true,isAll:true})
     // this.props.getProducts({userId, page:userPage, pageSize:userPageSize, isRefresh:true,isChecked:true})
     
-    this.props.getProducts({userId, page:userPage, pageSize:userPageSize, isRefresh:true,})
 
   }
   // 底部上拉加载更多数据事件处理函数
@@ -170,7 +169,7 @@ export default class Index extends Component {
       <View className='myProductsPage'>
         <View className='productManage'>
           <Text className='homeButton' onClick={this.onDelete}>删除</Text>
-          {/* <Text className='homeButton' onClick={this.onCheck}>审核</Text> */}
+          <Text className='homeButton' onClick={this.onCheck}>审核</Text> 
         </View>
         <View className='myProductsContent'>
             <CheckboxGroup className='productsBox' onChange={(e) =>{this.onCheckChange(e)}}>

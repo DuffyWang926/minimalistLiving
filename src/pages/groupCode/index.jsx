@@ -44,6 +44,7 @@ export default class Index extends Component {
   }
   componentDidMount(){
     let url = window.location.href
+    console.log('url',url)
     let result = getUrlCode(url,true)
     const { sort, type } = result || {}
     let imgId = ''
@@ -173,7 +174,26 @@ export default class Index extends Component {
           <View className='codeSecond'>
           {footSecond}
           </View> 
-        </View><View className='codeBox'>
+        </View>
+        <View className='codeBox'>
+          <View className='codeTop'>
+          {topCon}
+          </View>
+          <View className='codeSecond'>
+          {topSecond}
+          </View>
+          <View className='codeTitle'>
+            {titleCon}
+          </View>
+          <Image className='codeImg' src={imgSrc}></Image>
+          <View className='codeFoot'>
+          {footCon}
+          </View> 
+          <View className='codeSecond'>
+          {footSecond}
+          </View> 
+        </View>
+        <View className='codeBox'>
           <View className='codeTop'>
           {topCon}
           </View>

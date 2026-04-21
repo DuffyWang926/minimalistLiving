@@ -30,7 +30,6 @@
 //         sequence:'2',
 //     },
 // ]
-
 let communityList=[
     {
         communityId:'100',

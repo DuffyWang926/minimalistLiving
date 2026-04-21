@@ -7,6 +7,7 @@ export default {
     'pages/mine/index',
     'pages/group/index',
     'pages/upload/index',
+    'pages/groupcode/index',
   ],
   "subPackages": [
     {
