@@ -1,5 +1,5 @@
 import { defineConfig } from '@tarojs/cli'
-
+import path from 'path'
 import devConfig from './dev'
 import prodConfig from './prod'
 
@@ -7,12 +7,15 @@ import prodConfig from './prod'
 export default defineConfig(async (merge, { command, mode }) => {
   if (process.env.NODE_ENV === 'dev') {
     // 本地开发构建配置（不混淆压缩）
-    process.env.BASE_URL =JSON.stringify('http://127.0.0.1:3001/taxiapi');
+    process.env.BASE_URL =JSON.stringify('http://127.0.0.1:3004/taxiapi');
     
   }else{
     process.env.BASE_URL =JSON.stringify('https://mengshikejiwang.top/taxiapi');
   }
   const baseConfig = {
+    alias: {
+      '@': path.resolve(__dirname, '..', 'src'),
+    },
     projectName: 'myApp',
     date: '2023-11-15',
     designWidth: 750,

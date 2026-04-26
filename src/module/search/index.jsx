@@ -3,7 +3,6 @@ import { Component } from 'react'
 import { View, Text,  } from '@tarojs/components'
 import './searcha.scss'
 import { connect } from "../../utils/connect";
-import CityCom from "../../components/CityCom";
 import SearchCom from "../../components/SearchCom";
 import ProductCom from "../../components/ProductCom";
 
@@ -150,7 +149,6 @@ export default class Index extends Component {
           <View className='paramsTop'>
                 <View className='topItem'>
                   <Text className='itemTitle'>城市：</Text>
-                  { isCity ? <CityCom {...cityProps}></CityCom> : <Text>{city.name}</Text>}
                   { !isCity && <Text className='homeButton endBtn' onClick = {this.chooseCity}>选择</Text>}
                     
                 </View>

@@ -1,12 +1,7 @@
 .login{
     width: 100%;
     height: 100%;
-    .loginTop{
-        text-align: center;
-        color:#333;
-        font-size: 22px;
-        font-weight: bold;
-    }
+    font-size: 28px;
     .loginMid{
         padding:100px 20px;
         text-align: center;
@@ -15,22 +10,22 @@
             height: 300px;
         }
         .midTitle{
-            font-size: 22px;
+            font-size: 42px;
+            font-weight: bold;
         }
         .midTip{
-            padding: 10px 0 0 0;
-            font-size: 18px;
-            color:orange;
+            padding: 20px 0 0 0;
+            font-size: 28px;
+            color:#615d5d ;
         }
     }
     .recommend{
         display: flex;
-        font-size: 18px;
         justify-content: center;
         align-items: center;
         padding: 20px 0 0 0;
         .recommendLabel{
-            width: 200px;
+            width: 300px;
         }
         .recommendInput{
             border: 1px solid #aaa;
@@ -48,9 +43,9 @@
     }
     
     .policy{
-        font-size: 18px;
+        font-size: 24px;
         text-align: center;
-        padding:20px;
+        padding:40px;
         .policyTxt{
             color:#4f42db;
         }
@@ -61,11 +56,11 @@
         width: 200px;
         height: 50px;
         border-radius: 25px;
-        background: linear-gradient(180deg,#ffee8e,#ffac3d);
+        background: #ffe134;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #d71700;
+        color: #121212 ;
         font-size: 24px;
     }
     

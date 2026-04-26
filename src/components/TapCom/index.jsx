@@ -16,11 +16,11 @@ const portraitImg2 = require("../../assets/icon/portrait2.svg")
 const mapStateToProps = (state)=>{
   const { home } = state
   const {  tapCurrent, userInfo = {}, } = home
-  const { groupId } = userInfo
+  const { userId } = userInfo
 
     return {
       tapCurrent,
-      groupId,
+      userId,
     }
 
 }
@@ -54,10 +54,10 @@ export default class TapCom extends Component{
   
 
   render () {
-    const { tapCurrent, groupId  } = this.props || {}
+    const { tapCurrent, userId  } = this.props || {}
     const { path  } = this.state
     
-    console.log('this.groupId', groupId, path)
+    console.log('this.userId', userId, path)
     const tapList = [
       {
         url:`/pages/index/index`,
@@ -67,7 +67,7 @@ export default class TapCom extends Component{
       {
         url:`/pages/upload/index`,
         type:1,
-        title:'卖闲置'
+        title:''
       },
       {
         url:`/pages/mine/index`,
@@ -101,7 +101,7 @@ export default class TapCom extends Component{
       imgSrc = addImg
       imgStyle = 'addImg'
       style = "tapItem tapMid"
-      if(!groupId){
+      if(!userId){
         let url = '/pages/login/index?oldUrl=' + '/pages/upload/index'
         v.url = url
       }

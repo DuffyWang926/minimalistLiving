@@ -1,0 +1,29 @@
+.showGoods {
+  width: 100%;
+  padding: 20rpx 0;
+  background-color: #fff;
+
+  .goods-scroll-view {
+    width: 100%;
+    white-space: nowrap; // 关键：强制不换行
+  }
+
+  .goods-scroll-content {
+    display: inline-flex; // 使用 flex 布局让子项横向排列
+    padding: 0 20rpx;
+    
+    .scroll-item-box {
+      display: inline-block;
+      width: 280rpx; // 设定每个物品卡片的宽度
+      margin-right: 20rpx;
+      vertical-align: top;
+      white-space: normal; // 关键：恢复卡片内部的文字换行
+
+      // 覆盖 ProductCom 原有的宽度设置，确保其自适应父容器
+      .productCom {
+        width: 100%;
+        margin: 0;
+      }
+    }
+  }
+}

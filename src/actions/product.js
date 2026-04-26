@@ -15,43 +15,63 @@ export const publishProduct = (payload) => {
 export const getProducts = (payload) => {
   return async dispatch => {
     const { userId, isRefresh } = payload
-    // delete payload.isRefresh
       let res = await api.post('/productlist',payload)
       
-      if(userId){
-        dispatch({
-          type: 'GetUSERPRODUCTS',
-          payload: { ...res, }
-        })
-
-      }else{
         dispatch({
           type: 'GetPRODUCTS',
-          payload: res
+          payload: {...res, ...payload}
         })
 
-      }
   }
 }
+export const productAddTime = (payload) => {
+  return async dispatch => {
+    
+      let res = await api.post('/productaddtime',payload)
+     return res
+  }
+}
+
 
 export const deleteProducts = (payload) => {
   return async dispatch => {
     
     let res = await  api.post('/deleteproducts',payload)
     
-    if(res){
-      const { userId, page, pageSize, isRefresh } = payload
-      let response = await api.post('/productlist',{userId, page:1, pageSize,})
+    // if(res){
+    //   const { userId, page, pageSize, isRefresh } = payload
+    //   let response = await api.post('/productlist',{userId, page:1, pageSize,})
       
-      if(userId){
-        dispatch({
-          type: 'GetUSERPRODUCTS',
-          payload: { ...response, isRefresh}
-        })
+    //   if(userId){
+    //     dispatch({
+    //       type: 'GetUSERPRODUCTS',
+    //       payload: { ...response, isRefresh}
+    //     })
 
-      }
-    }
+    //   }
+    // }
     
+      
+  }
+}
+
+
+export const changePage = (payload) => {
+  return async dispatch => {
+     dispatch({
+      type: 'CHANGEPAGE',
+      payload: payload
+    })
+      
+  }
+}
+
+export const changeCategory = (payload) => {
+  return async dispatch => {
+     dispatch({
+      type: 'CHANGECATEGORY',
+      payload: payload
+    })
       
   }
 }
@@ -67,25 +87,4 @@ export const checkProducts = (payload) => {
   }
 }
 
-
-export const reportProduct = (payload) => {
-  return async dispatch => {
-    await  api.post('/reportProduct',payload)
-     dispatch({
-      type: 'DELETEPRODUCTS',
-      payload: payload
-    })
-      
-  }
-}
-
-export const changePage = (payload) => {
-  return async dispatch => {
-     dispatch({
-      type: 'CHANGEPAGE',
-      payload: payload
-    })
-      
-  }
-}
 

@@ -1,0 +1,27 @@
+.myLiving {
+  .poster-preview-img {
+    width: 90%;
+    margin: 20rpx auto;
+    display: block;
+    box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+  }
+  
+  .preview-container {
+    padding-bottom: 100rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-group {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 30rpx;
+  }
+  
+  // 隐藏canvas
+  #posterCanvas {
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,111 @@
+$primary: #0587fe;
+$bg: #f8f8f8;
+
+.tree-container {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  background-color: $bg;
+
+  // 顶部面包屑与开关
+  .tree-header {
+    background: #fff;
+    padding: 20rpx 30rpx;
+    border-bottom: 1rpx solid #eee;
+
+    .breadcrumb {
+      margin-bottom: 20rpx;
+      font-size: 24rpx;
+      .label { color: #999; }
+      .path-item { color: $primary; font-weight: bold; }
+      .none { color: #ccc; }
+    }
+
+    .mode-switch {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 28rpx;
+      color: #333;
+    }
+  }
+
+  .tree-content {
+    flex: 1;
+    padding: 20rpx;
+    overflow-y: auto;
+    background: #fff;
+    margin-top: 20rpx;
+  }
+
+  .tree-node-container {
+    .tree-node-content {
+      display: flex;
+      align-items: center;
+      padding: 15rpx 10rpx;
+      border-radius: 8rpx;
+      transition: all 0.2s;
+
+      &.is-selected {
+        background-color: rgba($primary, 0.1);
+        .tree-text { color: $primary; font-weight: bold; }
+      }
+
+      // 箭头样式
+      .arrow {
+        width: 40rpx;
+        height: 40rpx;
+        font-size: 20rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ccc;
+        transition: transform 0.2s;
+        visibility: hidden;
+        &.visible { visibility: visible; }
+        &.expanded { transform: rotate(90deg); color: #666; }
+      }
+
+      .tree-main {
+        flex: 1;
+        padding-left: 10rpx;
+        .tree-text { font-size: 28rpx; }
+        .tree-input {
+          font-size: 28rpx;
+          border: 1rpx solid $primary;
+          padding: 0 10rpx;
+          background: #fff;
+        }
+      }
+
+      .tree-ops {
+        display: flex;
+        .op-btn {
+          width: 44rpx;
+          height: 44rpx;
+          line-height: 40rpx;
+          text-align: center;
+          margin-left: 10rpx;
+          border-radius: 50%;
+          font-size: 32rpx;
+          &.add { background: #e6f7ff; color: $primary; border: 1rpx solid $primary; }
+          &.del { background: #fff1f0; color: #ff4d4f; border: 1rpx solid #ff4d4f; }
+        }
+      }
+    }
+
+    .tree-children {
+      margin-left: 30rpx;
+      padding-left: 20rpx;
+      border-left: 1rpx dashed #ddd;
+    }
+  }
+
+  .tree-footer {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    padding: 30rpx;
+    background: #fff;
+    .save-btn { background: #07c160; color: #fff; border-radius: 40rpx; }
+  }
+}

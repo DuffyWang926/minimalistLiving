@@ -1,263 +1,179 @@
-import { Component } from 'react'
-import Taro from "@tarojs/taro";
-import { View, Text, Swiper, SwiperItem, Image } from '@tarojs/components'
-import './index.scss'
-import { connect } from "../../utils/connect";
-import {
-  changeHomeData,
-  postLogin
+import React, { useState, useMemo } from 'react';
+import Taro, { 
+  useShareAppMessage, 
+  useReachBottom, 
+  usePullDownRefresh,
+  useDidShow  
+} from "@tarojs/taro";
+import { View, Swiper, SwiperItem, Image } from '@tarojs/components';
+import { useSelector, useDispatch } from 'react-redux';
 
-} from "../../actions/home";
-import {
-  getProducts,
-  changePage
-} from "../../actions/product";
+import './index.scss';
+import { changeHomeData, postLogin } from "../../actions/home";
+import { getProducts, changePage, changeCategory, productAddTime } from "../../actions/product";
 
 import TapCom from "../../components/TapCom";
-import TabsCom from "../../components/TabsCom";
-import ProductCom from "../../components/ProductCom";
-import SearchCom from "../../components/SearchCom";
+import TotalCard from "../../components/TotalCard";
+import GoodsDisplaySection from "../../components/GoodsDisplaySection";
 
-const bannerImgA = require("../../assets/banner/banner1.jpg")
-const bannerImgB = require("../../assets/banner/banner2.png")
+// 资源引入
+const bannerImgA = require("../../assets/banner/banner1.jpg");
+const bannerImgB = require("../../assets/banner/banner2.png");
 
+const Index = () => {
+  const dispatch = useDispatch();
 
-const mapStateToProps = (state)=>{
-  const { home, product } = state
-  const { itemList, tapCurrent,  } = home
-  const { type, page, pageSize, products, leftProducts,
-    rightProducts,
-    hasMore,
-   } = product
-    return {
-      itemList,
-      tapCurrent,
-      type,
-      page,
-      pageSize,
-      products,
-      leftProducts,
-      rightProducts,
-      hasMore,
-      
-    }
+  // 1. 从 Redux 获取状态 (代替 mapStateToProps)
+  const { 
+    categoryId, 
+      categoryPath,  page, pageSize, leftProducts, rightProducts, hasMore 
+  } = useSelector(state => state.product);
 
-}
-const mapDispatchToProps = (dispatch) =>{
-  return {
-    changeHomeData:(payload)=>{
-      dispatch(changeHomeData(payload));
-    },
-    postLogin:(payload)=>{
-      dispatch(postLogin(payload));
-    },
-    getProducts:(payload)=>{
-      dispatch(getProducts(payload));
-    },
-    changePage:(payload)=>{
-      dispatch(changePage(payload));
-    },
+  const reduxCategories = useSelector(state => state.categories.categoriesList || []);
+  const productsList = useSelector(state => state.product.products || []);
+  const allPrice = useSelector(state => state.product.allPrice );
+  const allQuantity = useSelector(state => state.product.allQuantity );
+  const reduxCategoryId = useSelector(state => state.product.categoryId );
+  
+  const userId = useSelector(state => state.home.userId );
+  
+  
+  // 2. 本地状态 (代替 this.state)
+  const [bannerCurrent, setBannerCurrent] = useState(0);
+  const [currentTab, setCurrentTab] = useState(0);
+
+  // 静态数据
+  const bannerList = useMemo(() => [
+    { url: '/module/shareGroups/pages/index', imgSrc: bannerImgA },
+    { url: '/module/shareGroups/pages/index?type=1', imgSrc: bannerImgB },
+  ], []);
+
+   useDidShow(() => {
+    console.log('页面显示，执行数据更新');
+    // 每次进入页面都刷新第一页数据
+    dispatch(getProducts({ 
+      userId, 
+      categoryId, 
+      categoryPath, 
+      page,      // 强制回归第一页
+      pageSize, 
+      isRefresh: true 
+    }));
     
-    
-    
-  }
-}
-@connect( mapStateToProps , mapDispatchToProps )
-export default class Index extends Component {
+  });
 
-  constructor(props) {
-    super(props);
-    const bannerList = [
-      {
-        url:'/module/shareGroups/pages/index',
-        imgSrc:bannerImgA
-      },
-      {
-        url:'/module/shareGroups/pages/index?type=1',
-        imgSrc:bannerImgB
-      },
-      
-      
-    ]
-    
-
-    this.state={
-      bannerList,
-      bannerCurrent:0,
-      currentTab:0,
-    }
-  }
-
-  componentDidMount(){
-    const { type, page, pageSize, leftProducts } = this.props
-   
-    this.props.getProducts({type, page, pageSize, isRefresh:true})
-
-   
-    
-  }
-
-  onShareAppMessage(res) {
-    console.log(res);
+  // 4. Taro 专用钩子
+  
+  // 分享配置
+  useShareAppMessage((res) => {
     if (res.from === 'menu') {
-      // 来自页面内转发按钮
-      console.log(res.target)
+      console.log('来自右上角菜单');
     }
     return {
       title: '梦都二手闲置',
-      path: 'pages/index/index' ,
-    }
-  }
+      path: 'pages/index/index',
+    };
+  });
 
+  // 下拉刷新
+  usePullDownRefresh(() => {
+    console.log('下拉刷新触发');
+    dispatch(getProducts({ userId, category: '0', page: 1, pageSize, isRefresh: true }));
+    Taro.stopPullDownRefresh();
+  });
 
-  onPullDownRefresh = () => {
-    console.log('onPullDownRefresh triggered');
-    
-  };
-
-  // 底部上拉加载更多数据事件处理函数
-  onReachBottom = () => {
-    const { type, page, pageSize, hasMore, } = this.props
-
+  // 上拉加载更多
+  useReachBottom(() => {
     if (hasMore) {
-      console.log('onReachBottom triggered');
-      let nextpage = page + 1
-      this.props.changePage({ page:nextpage})
-      this.props.getProducts({type, page:nextpage, pageSize})
-
-      // this.loadMoreData();
+      console.log('加载更多触发');
+      const nextPage = page + 1;
+      dispatch(changePage({ page: nextPage }));
+      dispatch(getProducts({ page: nextPage, pageSize }));
     } else {
       Taro.showToast({ title: '没有更多商品啦。', icon: 'none' });
     }
+  });
+
+  // 5. 事件处理函数
+  const onBannerClick = () => {
+    const target = bannerList[bannerCurrent];
+    if (target && target.url) {
+      Taro.navigateTo({ url: target.url });
+    }
+  };
+
+  const onBannerChange = (e) => {
+    setBannerCurrent(e.detail.current);
+  };
+
+  const selectCategory = (obj) => {
+    console.log('选中分类:', obj);
+    dispatch(changeCategory({ categoryId: obj.id, categoryPath: obj.path }));
+    dispatch(getProducts({ userId, categoryId: obj.id, categoryPath: obj.path, page: 1, pageSize, isRefresh: true }));
+    dispatch(changePage({ page: 1 }));
+
+    
+
+  };
+ const productAdd = async (obj) => { // 1. 这里一定要加 async
+    console.log('productAdd:', obj);
+    
+    // 2. 这里一定要加 await
+    // 此时程序会在这里“停住”，直到后端返回 200 成功
+    await dispatch(productAddTime({ productId: obj.id, userId }));
+    
+    // 3. 只有上面的请求彻底完成了，才会执行下面这一行去获取新列表
+    dispatch(getProducts({ userId, categoryId, categoryPath, page: 1, pageSize, isRefresh: true }));
+    
+    dispatch(changePage({ page: 1 }));
+};
+  
+
+  
+
+  const cardProps = { 
+    price: allPrice, 
+    quantity: allQuantity, 
+    url: '/module/search/index' 
   };
 
   
- 
-  // changeTab = ()=>{
-  //   this.props.changeHomeData({ tapCurrent:1})
-  // }
-  onBannerClick = (obj) => {
-    const { bannerList, bannerCurrent } = this.state
-    let  url  = ''
-    Array.isArray(bannerList) && bannerList.map( (v,i) =>{
-      if(i == bannerCurrent){
-        url = v.url
-      }
-    })
-    if(url){
-      Taro.navigateTo({
-        url
-      });
-    }
-    
-    
 
-  }
-  onBannerChange = (e) => {
-    const { current } = e.detail
-    this.setState({
-      bannerCurrent:current
-    })
+  return (
+    <View className='home'>
+      {/* 轮播图部分 (如果需要可以取消注释) */}
+      {/* 
+      <Swiper
+        onClick={onBannerClick}
+        onChange={onBannerChange}
+        className='homeSwiper'
+        circular
+        autoplay
+      >
+        {bannerList.map((item, index) => (
+          <SwiperItem key={index}>
+            <Image src={item.imgSrc} className='homeImg' />
+          </SwiperItem>
+        ))}
+      </Swiper> 
+      */}
 
-  }
-  changeTab = (val) => {
-    this.setState({
-      currentTab:val
-    })
+      <TotalCard props={cardProps} />
 
-  }
-  
-
-  render () {
-    const { bannerList, currentTab} = this.state
-    const { 
-      leftProducts,
-      rightProducts,
-    } = this.props
-    
-    const leftProductsNode = Array.isArray(leftProducts) && leftProducts.map( (v,i) =>{
-      const { imgList=[] } = v
-      let imgUrl = imgList.length >0 && imgList[0] 
-      const productProps = {
-        ...v,
-        imgUrl,
-      }
-      let res = (<ProductCom  key={'product' + i} props={productProps}></ProductCom>)
-      return res                             
-    })
-    
-    const rightProductsNode = Array.isArray(rightProducts) && rightProducts.map( (v,i) =>{
-      const { imgList=[] } = v
-      let imgUrl = imgList.length >0 && imgList[0] 
-      const productProps = {
-        ...v,
-        imgUrl,
-        type:1
-      }
-      let res = (<ProductCom  key={'product' + i} props={productProps}></ProductCom>)
-      return res                             
-    })
-
-  
-    const bannerListCom = Array.isArray(bannerList) && bannerList.map( (v,i) =>{
-      const {imgSrc } = v
-      let res = (<SwiperItem key={i + 'swiperItem'} >
-      <Image src={imgSrc} className='homeImg' ></Image>
-    </SwiperItem>)
-      return res                             
-    })
-    
-    const tabsProps = {
-      tabs:[
-        {
-          label:'二手商品',
-          value:0,
-        },
-      ], 
-      currentTab,
-      changeTab:this.changeTab,
-    }
-    let searchProps = {
-      url:'/module/search/index'
-    }
-    
-    return (
-      <View className='home'>
-        <Swiper
-          onClick={ () => this.onBannerClick()}
-          onChange={ (e) => this.onBannerChange(e)}
-          className='homeSwiper'
-          indicatorColor='#999'
-          indicatorActiveColor='#333'
-          vertical={false}
-          circular
-          indicatorDots={false}
-          autoplay>
-          {bannerListCom}
-        </Swiper>
-        < SearchCom props={searchProps} />
-       
-        < TabsCom props={tabsProps}/>
+      <GoodsDisplaySection 
+        categories={reduxCategories}
+        onCategoryChange={selectCategory}
+        isMultiSelect={false}
+        data={productsList}
+        onAddTime={productAdd}
+        categoryId={reduxCategoryId}
         
-        {/* <View className='homeTap'>
-          <View className='changeType'>
-          分类展示 全部展示
-          </View>
-          <View className='changeType'>
-          筛选
-          </View>
-        </View> */}
-        <View className='homeContent'>
-          <View className='leftCon'>
-            {leftProductsNode}
-          </View>
-          <View className='rightCon'>
-            {rightProductsNode}
-          </View>
-        </View>
         
-        <TapCom ></TapCom>
-      </View>
-    )
-  }
-}
+      />
+      
+      <TapCom />
+    </View>
+  );
+};
+
+export default Index;

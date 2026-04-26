@@ -1,0 +1,44 @@
+.categoryBox {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;      // 【新增】强制不换行，保证所有按钮排成一排
+    overflow-x: auto;       // 【核心】允许横向滚动
+    padding: 20px;
+    align-items: center;
+    box-sizing: border-box;
+    background: #f2f1f6;
+    border-radius: 5px;
+    
+    // 隐藏滚动条
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    .btn {
+        flex-shrink: 0;     // 【最关键】防止按钮被 Flex 挤压变形
+        white-space: nowrap; // 【最关键】强制文字在一行显示，不“立起来”
+        
+        padding: 10px 25px;  // 稍微增加一点左右内边距
+        margin-right: 15px;  // 按钮之间的间距
+        border-radius: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28rpx;
+
+        &:last-child {
+            margin-right: 0;
+        }
+    }
+    
+    .category {
+        background: #fff; // 给一个浅灰色背景，滑起来更有感觉
+        color:#1c1c1e;
+    }
+    
+    .categoryChecked {
+        background: #ffe134;
+        color:#271e00;
+        font-weight: bold;
+    }
+}

@@ -1,0 +1,33 @@
+
+.goodsSection{
+    background: #f2f1f6;
+    margin:20px 10px;
+    flex:1;
+    .homeContent {
+        /* 1. 占据剩余高度 */
+        flex: 1; 
+        
+        /* 2. 开启 Flex 布局，让子元素（三个列）横向排列 */
+        display: flex; 
+        flex-direction: row; 
+        
+        /* 3. 让三个列均匀分布 */
+        justify-content: space-around; 
+        
+        padding: 10px;
+        box-sizing: border-box;
+        background: #f2f1f6;
+        
+        /* 确保即使内容少也能撑开背景色 */
+        min-height: 0; 
+    }
+
+    /* 子元素：三个列容器 */
+    .leftCon, .midCon, .rightCon {
+        width: 28%; /* 留出一点间隙 */
+        display: flex;
+        flex-direction: column; /* 每一列内部的商品垂直排列 */
+    }
+    
+
+}

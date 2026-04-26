@@ -4,6 +4,7 @@ import { View, Text, AdCustom , SwiperItem, Image } from '@tarojs/components'
 import './index.scss'
 import { connect } from "../../utils/connect";
 import TapCom from "../../components/TapCom";
+
 import {
   changeHomeData,
   postLogin
@@ -147,45 +148,39 @@ export default class Index extends Component {
   }
 
   onMyGoods = () =>{
-    let url = '/pages/myproducts/index'
-    Taro.navigateTo({
-      url
-    })
-  }
+    const { id } = this.props
+    let url = '/module/category/index'
+    if(id){
+      Taro.navigateTo({
+        url
+      })
 
-  onWelfare = () =>{
-    // const { welfareAd } = this.state
-    let url = '/module/welfare/index'
-    // Taro.navigateTo({
-    //   url
-    // })
-
-    welfareAd.show()
-    .catch(() => {
-        welfareAd.load()
-        .then(() => welfareAd.show())
-        .catch(err => {
-          console.log('onError1 event emit', err)
-          Taro.navigateTo({
-            url
-          })
-        })
-    })
-    welfareAd.onClose(res => {
-        if (res && res.isEnded) {
-          console.log('onError 2')
-          Taro.navigateTo({
-            url
-          })
-        } else {
-          // 播放中途退出，不下发游戏奖励
-          
-        }
-    })
+    }else{
+      Taro.showToast({
+        title:'提示',
+        content:'余额超过5元才可提现'
+      })
+    }
     
   }
 
-  
+  onMyLiving = () =>{
+    let url = '/module/myliving/index'
+    const { id } = this.props
+    // if(id){
+    if(true){
+      Taro.navigateTo({
+        url
+      })
+
+    }else{
+      Taro.showToast({
+        title:'提示',
+        content:'余额超过5元才可提现'
+      })
+    }
+  }
+
 
   onRecommend = () =>{
     const { path } = getCurrentInstance()?.router || {};
@@ -210,6 +205,12 @@ export default class Index extends Component {
   render () {
     const { nickName, headUrl, upCode, id, points, groupId } = this.props
     let portraitImgSrc = headUrl || portraitImg
+    let showId = ''
+    if(id){
+      showId = id.slice(-7)
+    }
+
+   
     return (
       <View className='mine'>
         {/* <View className='mineTop'>
@@ -219,14 +220,11 @@ export default class Index extends Component {
           <View className='mineInfoLeft'>
             <Image className='mineImg' src={portraitImgSrc}></Image>
             <View className='mineInfo'>
-              {/* { nickName ? <View onClick={() =>{ this.loginClick()}}>{nickName}</View>
-              : <View onClick={() =>{ this.loginClick()}} className='homeButton' >点击登录</View>
-              } */}
               { !id && <View onClick={() =>{ this.loginClick()}} className='homeButton' >点击登录</View>
               }
               <View>昵称:{nickName}</View>
-              <View>ID:{id}</View>
-              <View onClick={this.onRecommend}>推荐人:{upCode}</View>
+              <View>ID:{showId}</View>
+              {/* <View onClick={this.onRecommend}>推荐人:{upCode}</View> */}
             </View>
           </View>
           {/* <View className='mineInfoRight' onClick={this.onShare}>
@@ -235,7 +233,7 @@ export default class Index extends Component {
           </View> */}
           
         </View>
-        <View className='mineMoney'>
+        {/* <View className='mineMoney'>
           <View className='moneyType'>
             <View className='moneySum'>
               0.00
@@ -260,49 +258,22 @@ export default class Index extends Component {
               总积分
             </View>
           </View>
-        </View>
+        </View> */}
         <View className='myTools'>
           <View className='toolItem'>
-            <Text className='homeButton' onClick={this.onMyGoods}>我的商品</Text>
+            <Text className='homeButton' onClick={this.onMyGoods}>分类管理</Text>
           </View>
-          { groupId && 
           <View className='toolItem'>
-            <Text className='homeButton' onClick={this.onWelfare}>福利</Text>
+            <Text className='homeButton' onClick={this.onMyLiving}>生活海报</Text>
           </View>
-          }
-          
-
         </View>
-        <View className="ad">
+        {/* <View className="ad">
           <AdCustom 
             unitId="adunit-5ef97e641064d7eb" 
             onLoad={this.adLoad} 
             onError={this.adError} 
             onClose={this.adClose} 
           />
-        </View>
-        {/* <View className='wallet'>
-          <View className='walletMoneyBox'>
-            <Image className='walletMoney' ></Image>
-            <View className='moneyType'>
-              <View className='moneySum'>
-                0.00
-              </View>
-              <View className='moneytitle'>
-                我的余额
-              </View>
-            </View>
-          </View>
-          <View className='withdraw' onClick={ () =>{this.withdraw()}}>
-            提现
-          </View>
-
-        </View> */}
-        {/* <View className='clientService' onClick={this.onClientService}>
-          <Image className='mineClientImg' src={clientImg}></Image>
-          <View>
-            客服
-          </View>
         </View> */}
         <TapCom ></TapCom>
        

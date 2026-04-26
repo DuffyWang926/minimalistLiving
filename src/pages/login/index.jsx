@@ -269,7 +269,7 @@ export default class Index extends Component {
         <View className='loginMid'>
           <Image className='midImg' src={logoImg} ></Image>
           <View className='midTitle'>
-            闲置物品变现，淘点实惠宝贝
+            梦都极简生活
           </View>
           <View className='midTip'>
             让明天的生活更美好！
@@ -306,13 +306,7 @@ export default class Index extends Component {
           <Text className='recommendLabel' >推荐码（非必填）:</Text>
           <View >
             <Input onInput={this.onInputChange} value={upCode} className="recommendInput"></Input>
-            <span className='recommendTip'>填写推荐码(推荐人的ID)会有更多积分</span>
-          </View>
-        </View>
-        <View className='recommend' >
-          <Text className='recommendLabel'>群Id（非必填）:</Text>
-          <View >
-            <Input onInput={this.onGroupChange} value={groupId} className="recommendInput"></Input>
+            {/* <span className='recommendTip'>填写推荐码(推荐人的ID)会有更多积分</span> */}
           </View>
         </View>
         <View className='policy' >

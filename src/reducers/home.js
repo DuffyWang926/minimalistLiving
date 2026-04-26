@@ -11,9 +11,7 @@ export default function home (state = INITIAL_STATE, action) {
     const { data = {} , oldUrl} = action.payload
     const { userInfo = {} } = data
     const { userId = '' } = userInfo
-    Taro.navigateTo({
-      url:oldUrl
-    });
+    
     return {
       ...state,
       userInfo,

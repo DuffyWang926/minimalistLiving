@@ -1,4 +1,4 @@
 export default {
-  navigationBarTitleText: ' ',
+  navigationBarTitleText: '物品详情',
 
 }

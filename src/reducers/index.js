@@ -4,7 +4,7 @@ import product from './product'
 import search from './search'
 import mine from './mine'
 import group from './group'
-import welfare from './welfare'
+import categories from './categories'
 
 
 export default combineReducers({
@@ -13,5 +13,5 @@ export default combineReducers({
   mine,
   group,
   product,
-  welfare
+  categories
 })

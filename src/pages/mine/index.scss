@@ -4,10 +4,10 @@
     padding: 20px;
     box-sizing: border-box;
     background: #f4f4f4;
+    font-size: 24px;
     .mineTop{
         text-align: center;
         color:#333;
-        font-size: 18px;
         font-weight: bold;
     }
     .mineInfoBox{
@@ -27,7 +27,6 @@
             }
             .mineInfo{
                 padding:0 0 0 10px;
-                font-size: 18px;
                 display: flex;
                 flex-direction: column;
                 justify-content: space-around;
@@ -103,7 +102,6 @@
         padding:20px;
         box-sizing: border-box;
         border-radius: 20px;
-        font-size: 22px;
         background: #fff;
         margin:10px 0 0 0;
         display:flex;

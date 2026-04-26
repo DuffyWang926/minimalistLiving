@@ -1,0 +1,56 @@
+.totalCard{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    padding:20px;
+    align-items: center;
+    box-sizing: border-box;
+    justify-content: space-between;
+    background: #ffffff;
+    border-radius: 5px;
+    
+    .cardLeft{
+        display: flex;
+        align-items: center;
+        .iconImg{
+            width: 50px;
+            height: 50px;
+            margin:0 20px 0 0;
+        }
+        .leftBox{
+            display: flex;
+            flex-direction: column;
+            .leftLabel{
+                font-weight: 600;
+                color:#1d1c1f;
+                font-size:40px;
+            
+            }
+            .leftPrice{
+                color:#8f8f91;
+                margin:10px 0 0 0;
+
+            }
+
+        }
+        
+        
+    }
+    .cardRight{
+        display: flex;
+        align-items: center;
+        .cardQuantity{
+            color:#8f8f91;
+            font-size: 30px;
+            line-height: 30px;
+            margin:0 20px 0 0;
+
+        }
+        .arrowRight{
+            width: 30px;
+            height: 30px;
+            margin:0 20px 0 0;
+
+        }
+    }
+}
